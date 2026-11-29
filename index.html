@@ -908,7 +908,10 @@
         return filteredData.filter(r => {
           let val = String(r[field] || "-").trim().toUpperCase();
           if (val === "" || val === "N/A" || val === "NULL" || val === "NONE" || val === "-") {
-            val = "PENDING";
+            val = "LOCKED";
+          }
+else if (val === "") {
+            val = "Pending";
           }
           return val === targetGrade;
         }).length;
