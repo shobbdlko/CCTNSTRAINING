@@ -268,86 +268,86 @@
         display: none !important;
       }
     }
-/* ================= INTERACTIVE THEME DOWNLOAD BUTTON ================= */
-.rahul-tool-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.92));
-  color: #e0f2fe;
-  text-decoration: none;
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  border-radius: 8px;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
 
-/* चमकने वाली शिमर लाइन (Shimmer Sweep) */
-.rahul-tool-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(56, 189, 248, 0.35),
-    transparent
-  );
-  transition: left 0.55s ease;
-}
+    /* ================= INTERACTIVE THEME DOWNLOAD BUTTON ================= */
+    .rahul-tool-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.92));
+      color: #e0f2fe;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-.rahul-tool-btn:hover::before {
-  left: 140%;
-}
+    .rahul-tool-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(56, 189, 248, 0.35),
+        transparent
+      );
+      transition: left 0.55s ease;
+    }
 
-.rahul-tool-btn:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.75), rgba(15, 23, 42, 0.95));
-  border-color: #38bdf8;
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
-}
+    .rahul-tool-btn:hover::before {
+      left: 140%;
+    }
 
-.rahul-tool-btn:active {
-  transform: scale(0.97);
-}
+    .rahul-tool-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.75), rgba(15, 23, 42, 0.95));
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
 
-.rahul-tool-btn .dl-icon {
-  color: #38bdf8;
-  transition: transform 0.25s ease;
-}
+    .rahul-tool-btn:active {
+      transform: scale(0.97);
+    }
 
-.rahul-tool-btn:hover .dl-icon {
-  transform: translateY(2px);
-  color: #ffffff;
-}
+    .rahul-tool-btn .dl-icon {
+      color: #38bdf8;
+      transition: transform 0.25s ease;
+    }
 
-.rahul-tool-btn .version-pill {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: rgba(56, 189, 248, 0.18);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-}
+    .rahul-tool-btn:hover .dl-icon {
+      transform: translateY(2px);
+      color: #ffffff;
+    }
 
-.rahul-tool-btn.downloading {
-  border-color: #22c55e;
-  box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
-}
+    .rahul-tool-btn .version-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .rahul-tool-btn.downloading {
+      border-color: #22c55e;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -417,18 +417,18 @@
           ⏳ Connecting to Cloud...
         </span>
         <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-   id="rahulToolDownloadBtn"
-   onclick="triggerToolDownloadFeedback(this)"
-   class="rahul-tool-btn"
-   title="Download Rahul Exam Tool Extension (ZIP)">
-  <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-    <polyline points="7 10 12 15 17 10"></polyline>
-    <line x1="12" y1="15" x2="12" y2="3"></line>
-  </svg>
-  <span id="rahulToolBtnText">RAHUL EXAM TOOL</span>
-  <span class="version-pill">v5.0</span>
-</a>
+           id="rahulToolDownloadBtn"
+           onclick="triggerToolDownloadFeedback(this)"
+           class="rahul-tool-btn"
+           title="Download Rahul Exam Tool Extension (ZIP)">
+          <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="rahulToolBtnText">RAHUL EXAM TOOL</span>
+          <span class="version-pill">v5.0</span>
+        </a>
         <button id="pwaInstallBtn" class="install-app-btn" style="display: none;" title="Install Dashboard App">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -482,7 +482,7 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">CCTNS GRADE</label>
+          <label class="block text-xs text-slate-400 mb-1">CCTNS GRADE / STATUS</label>
           <select id="cctnsGradeFilter" onchange="applyFilters()"
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
             <option value="ALL">ALL GRADES</option>
@@ -491,10 +491,11 @@
             <option value="B">GRADE B</option>
             <option value="C">GRADE C</option>
             <option value="PENDING">PENDING</option>
+            <option value="LOCKED">LOCKED</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">NCL GRADE</label>
+          <label class="block text-xs text-slate-400 mb-1">NCL GRADE / STATUS</label>
           <select id="nlGradeFilter" onchange="applyFilters()"
             class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
             <option value="ALL">ALL GRADES</option>
@@ -503,6 +504,7 @@
             <option value="B">GRADE B</option>
             <option value="C">GRADE C</option>
             <option value="PENDING">PENDING</option>
+            <option value="LOCKED">LOCKED</option>
           </select>
         </div>
         <div>
@@ -568,11 +570,11 @@
     <!-- Charts Section -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
       <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-semibold text-slate-200 mb-4">🎯 CCTNS Best Grade Distribution (Inc. Pending)</h3>
+        <h3 class="text-sm font-semibold text-slate-200 mb-4">🎯 CCTNS Best Grade Distribution (Inc. Pending & Locked)</h3>
         <div class="h-72 flex items-center justify-center"><canvas id="cctnsGradeChart"></canvas></div>
       </div>
       <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-semibold text-slate-200 mb-4">🎯 New Laws Best Grade Distribution (Inc. Pending)</h3>
+        <h3 class="text-sm font-semibold text-slate-200 mb-4">🎯 New Laws Best Grade Distribution (Inc. Pending & Locked)</h3>
         <div class="h-72 flex items-center justify-center"><canvas id="nlGradeChart"></canvas></div>
       </div>
     </div>
@@ -649,7 +651,7 @@
   </div>
 
   <script>
- const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDpzTkWp7zHodzgI8XeiaS7yI8hhcdQ-ueLvrs3HYI7--Dlrvmn3qfs8uItzYwEMxShw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDpzTkWp7zHodzgI8XeiaS7yI8hhcdQ-ueLvrs3HYI7--Dlrvmn3qfs8uItzYwEMxShw/exec";
     const AUTO_REFRESH_INTERVAL_MS = 120000; // हर 2 मिनट (120,000 ms) में ऑटो-चेक
 
     let masterData = [];
@@ -680,7 +682,6 @@
       }, AUTO_REFRESH_INTERVAL_MS);
     }
 
-    // टैब पर वापस आने पर तुरंत ताज़ा अपडेट चेक करें
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && masterData.length > 0 && !adminCreds) {
         fetchLiveCloudData(true);
@@ -711,7 +712,6 @@
 
       const badge = document.getElementById("syncStatusBadge");
 
-      // मैन्युअल क्लिक या पहली बार लोड होने पर ही "Syncing..." बैज दिखाएँ ताकि बैकग्राउंड में स्क्रीन न चमके
       if (!isAuto || masterData.length === 0) {
         badge.className = "text-xs px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30";
         badge.textContent = "⏳ Syncing from Cloud...";
@@ -726,7 +726,6 @@
           const incomingUpdated = String(data.lastUpdated || "");
           const formattedTime = formatISTDisplayTime(data.lastUpdated);
 
-          // यदि ऑटो-रीफ़्रेश है और डेटा का lastUpdated नहीं बदला है, तो UI को दोबारा रेंडर न करें
           if (isAuto && masterData.length > 0 && incomingUpdated === lastKnownUpdatedRaw) {
             badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
             badge.textContent = `● Last Updated: ${formattedTime}`;
@@ -774,7 +773,6 @@
       const unitSelect = document.getElementById("unitFilter");
       const currentSelectedUnit = unitSelect.value;
 
-      // चुने गए ज़ोन के आधार पर संबंधित डेटा फ़िल्टर करें
       const sourceData = selectedZone === "ALL"
         ? masterData
         : masterData.filter(r => r["Posting District"] === selectedZone);
@@ -784,7 +782,6 @@
       unitSelect.innerHTML =
         `<option value="ALL">ALL UNITS</option>` + units.map(u => `<option value="${u}">${u}</option>`).join("");
 
-      // यदि पहले से चुनी गई यूनिट नए ज़ोन में उपलब्ध है तो उसे बनाए रखें, वरना ALL पर सेट करें
       if (units.includes(currentSelectedUnit)) {
         unitSelect.value = currentSelectedUnit;
       } else {
@@ -795,6 +792,20 @@
     function onZoneChange() {
       updateUnitDropdown();
       applyFilters();
+    }
+
+    // Helper: Grade ya Certificate se normalized status nikalna (AA, A, B, C, PENDING, LOCKED)
+    function getNormalizedStatus(gradeVal, certVal) {
+      const certUpper = String(certVal || "").trim().toUpperCase();
+      let gradeUpper = String(gradeVal || "-").trim().toUpperCase();
+
+      if (certUpper === "LOCKED" || gradeUpper === "LOCKED") {
+        return "LOCKED";
+      }
+      if (gradeUpper === "" || gradeUpper === "N/A" || gradeUpper === "NULL" || gradeUpper === "NONE" || gradeUpper === "-") {
+        return "PENDING";
+      }
+      return gradeUpper;
     }
 
     function applyFilters() {
@@ -810,26 +821,12 @@
           String(row["PNO"]).toLowerCase().includes(query) ||
           String(row["Name"]).toLowerCase().includes(query);
         const matchRank = rank === "ALL" || row["Rank"] === rank;
-        
-        let rowCctnsGrade = String(row["CCTNS Best Grade"] || "-").trim().toUpperCase();
-        if (rowCctnsGrade === "" || rowCctnsGrade === "N/A" || rowCctnsGrade === "NULL" || rowCctnsGrade === "-") {
-          rowCctnsGrade = "PENDING";
-        }
-        
-        let matchCctnsGrade = true;
-        if (cctnsGrade !== "ALL") {
-          matchCctnsGrade = rowCctnsGrade === cctnsGrade;
-        }
 
-        let rowNlGrade = String(row["New Laws Best Grade"] || "-").trim().toUpperCase();
-        if (rowNlGrade === "" || rowNlGrade === "N/A" || rowNlGrade === "NULL" || rowNlGrade === "-") {
-          rowNlGrade = "PENDING";
-        }
+        const rowCctnsStatus = getNormalizedStatus(row["CCTNS Best Grade"], row["CCTNS Certified"]);
+        const matchCctnsGrade = cctnsGrade === "ALL" || rowCctnsStatus === cctnsGrade;
 
-        let matchNl = true;
-        if (nlGrade !== "ALL") {
-          matchNl = rowNlGrade === nlGrade;
-        }
+        const rowNlStatus = getNormalizedStatus(row["New Laws Best Grade"], row["New Laws Certified"]);
+        const matchNl = nlGrade === "ALL" || rowNlStatus === nlGrade;
 
         const matchZone = zone === "ALL" || row["Posting District"] === zone;
         const matchUnit = unit === "ALL" || row["Posting Unit"] === unit;
@@ -876,48 +873,39 @@
     function updateKPIs() {
       const total = filteredData.length;
       const masterTotal = masterData.length || 1;
-      
-      const cctnsAA = filteredData.filter(r => String(r["CCTNS Best Grade"]).trim().toUpperCase() === "AA").length;
-      const nlAA = filteredData.filter(r => String(r["New Laws Best Grade"]).trim().toUpperCase() === "AA").length;
-      
-      const cctnsWithoutAA = filteredData.filter(r => String(r["CCTNS Best Grade"]).trim().toUpperCase() !== "AA").length;
-      const nclWithoutAA = filteredData.filter(r => String(r["New Laws Best Grade"]).trim().toUpperCase() !== "AA").length;
+
+      const cctnsAA = filteredData.filter(r => getNormalizedStatus(r["CCTNS Best Grade"], r["CCTNS Certified"]) === "AA").length;
+      const nlAA = filteredData.filter(r => getNormalizedStatus(r["New Laws Best Grade"], r["New Laws Certified"]) === "AA").length;
+
+      const cctnsWithoutAA = total - cctnsAA;
+      const nclWithoutAA = total - nlAA;
 
       document.getElementById("kpiTotal").textContent = total.toLocaleString();
       document.getElementById("kpiTotalPct").textContent = `${((total / masterTotal) * 100).toFixed(1)}% of total`;
-      
+
       document.getElementById("kpiCctnsWithoutAA").textContent = cctnsWithoutAA.toLocaleString();
       document.getElementById("kpiCctnsWithoutAAPct").textContent = total ? `${((cctnsWithoutAA / total) * 100).toFixed(1)}%` : "0%";
-      
+
       document.getElementById("kpiNlWithoutAA").textContent = nclWithoutAA.toLocaleString();
       document.getElementById("kpiNlWithoutAAPct").textContent = total ? `${((nclWithoutAA / total) * 100).toFixed(1)}%` : "0%";
-      
+
       document.getElementById("kpiCctnsAA").textContent = cctnsAA.toLocaleString();
       document.getElementById("kpiCctnsAAPct").textContent = total ? `${((cctnsAA / total) * 100).toFixed(1)}%` : "0%";
-      
+
       document.getElementById("kpiNlAA").textContent = nlAA.toLocaleString();
       document.getElementById("kpiNlAAPct").textContent = total ? `${((nlAA / total) * 100).toFixed(1)}%` : "0%";
     }
 
     function updateCharts() {
-      const grades = ["AA", "A", "B", "C", "PENDING"];
-      const gradeLabels = ["Grade AA", "Grade A", "Grade B", "Grade C", "Pending (-)"];
-      const gradeColors = ["#10b981", "#3b82f6", "#eab308", "#f97316", "#ef4444"];
+      const grades = ["AA", "A", "B", "C", "PENDING", "LOCKED"];
+      const gradeLabels = ["Grade AA", "Grade A", "Grade B", "Grade C", "Pending (-)", "Locked"];
+      const gradeColors = ["#10b981", "#3b82f6", "#eab308", "#f97316", "#ef4444", "#a855f7"];
 
-      function getGradeCount(field, targetGrade) {
-        return filteredData.filter(r => {
-          let val = String(r[field] || "-").trim().toUpperCase();
-          if (val === "" || val === "N/A" || val === "NULL" || val === "NONE" || val === "-") {
-            val = "LOCKED";
-          }
-else if (val === "") {
-            val = "Pending";
-          }
-          return val === targetGrade;
-        }).length;
+      function getGradeCount(gradeField, certField, targetGrade) {
+        return filteredData.filter(r => getNormalizedStatus(r[gradeField], r[certField]) === targetGrade).length;
       }
 
-      const cctnsGradeCounts = grades.map(g => getGradeCount("CCTNS Best Grade", g));
+      const cctnsGradeCounts = grades.map(g => getGradeCount("CCTNS Best Grade", "CCTNS Certified", g));
 
       if (cctnsGradeChartInst) cctnsGradeChartInst.destroy();
       cctnsGradeChartInst = new Chart(document.getElementById("cctnsGradeChart"), {
@@ -932,7 +920,7 @@ else if (val === "") {
         }
       });
 
-      const nlGradeCounts = grades.map(g => getGradeCount("New Laws Best Grade", g));
+      const nlGradeCounts = grades.map(g => getGradeCount("New Laws Best Grade", "New Laws Certified", g));
 
       if (nlGradeChartInst) nlGradeChartInst.destroy();
       nlGradeChartInst = new Chart(document.getElementById("nlGradeChart"), {
@@ -946,6 +934,37 @@ else if (val === "") {
           plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } } }
         }
       });
+    }
+
+    function getCertBadge(rawCertVal) {
+      const val = String(rawCertVal || "No").trim();
+      const upper = val.toUpperCase();
+
+      if (upper === "YES") {
+        return `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`;
+      }
+      if (upper === "LOCKED") {
+        return `<span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-semibold">🔒 LOCKED</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">${val}</span>`;
+    }
+
+    function getGradeBadge(gradeVal, certVal) {
+      const g = getNormalizedStatus(gradeVal, certVal);
+      let styleClass = "text-red-300 bg-red-500/15 border-red-500/30";
+
+      if (g === "AA") {
+        styleClass = "text-emerald-300 bg-emerald-500/15 border-emerald-500/30";
+      } else if (g === "A") {
+        styleClass = "text-blue-300 bg-blue-500/15 border-blue-500/30";
+      } else if (g === "B") {
+        styleClass = "text-yellow-300 bg-yellow-500/15 border-yellow-500/30";
+      } else if (g === "C") {
+        styleClass = "text-orange-300 bg-orange-500/15 border-orange-500/30";
+      } else if (g === "LOCKED") {
+        styleClass = "text-purple-300 bg-purple-500/15 border-purple-500/40";
+      }
+      return `<span class="px-2 py-0.5 rounded border font-bold ${styleClass}">${g}</span>`;
     }
 
     function renderTable() {
@@ -971,36 +990,11 @@ else if (val === "") {
       tbody.innerHTML = pageRows.map((r, index) => {
         const srNo = start + index + 1;
 
-        const cctnsCertVal = String(r["CCTNS Certified"] || "No").trim();
-        const cctnsCertBadge = cctnsCertVal === "Yes"
-          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">No</span>`;
+        const cctnsCertBadge = getCertBadge(r["CCTNS Certified"]);
+        const cctnsGradeBadge = getGradeBadge(r["CCTNS Best Grade"], r["CCTNS Certified"]);
 
-        const nlCertVal = String(r["New Laws Certified"] || "No").trim();
-        const nlCertBadge = nlCertVal === "Yes" || nlCertVal.toLowerCase() === "yes"
-          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">${nlCertVal}</span>`;
-
-        function getGradeBadge(gradeVal) {
-          let g = String(gradeVal || "-").trim().toUpperCase();
-          if (g === "" || g === "N/A" || g === "NULL" || g === "-") g = "PENDING";
-
-          let styleClass = "text-red-300 bg-red-500/15 border-red-500/30";
-          
-          if (g === "AA") {
-            styleClass = "text-emerald-300 bg-emerald-500/15 border-emerald-500/30";
-          } else if (g === "A") {
-            styleClass = "text-blue-300 bg-blue-500/15 border-blue-500/30";
-          } else if (g === "B") {
-            styleClass = "text-yellow-300 bg-yellow-500/15 border-yellow-500/30";
-          } else if (g === "C") {
-            styleClass = "text-orange-300 bg-orange-500/15 border-orange-500/30";
-          }
-          return `<span class="px-2 py-0.5 rounded border font-bold ${styleClass}">${g}</span>`;
-        }
-
-        const cctnsGradeBadge = getGradeBadge(r["CCTNS Best Grade"]);
-        const nlGradeBadge = getGradeBadge(r["New Laws Best Grade"]);
+        const nlCertBadge = getCertBadge(r["New Laws Certified"]);
+        const nlGradeBadge = getGradeBadge(r["New Laws Best Grade"], r["New Laws Certified"]);
 
         let postingUnitCell = `<span class="text-slate-300">${r["Posting Unit"] || "N/A"}</span>`;
         if (isEditingAllowed) {
@@ -1056,7 +1050,7 @@ else if (val === "") {
         const result = await res.json();
         if (result.status === "success") {
           alert(`✅ PNO ${pno} की Posting Unit सफलतापूर्वक क्लाउड पर अपडेट हो गई!`);
-          
+
           const found = masterData.find(item => String(item["PNO"]) === String(pno));
           if (found) {
             found["Posting Unit"] = newUnitValue;
@@ -1089,17 +1083,17 @@ else if (val === "") {
           <td style="padding: 6px 8px;">${r["Rank"]}</td>
           <td style="padding: 6px 8px;">${r["Posting District"]}</td>
           <td style="padding: 6px 8px;">${r["Posting Unit"] || "N/A"}</td>
-          <td style="padding: 6px 8px; text-align: center;">${r["CCTNS Certified"]}</td>
-          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${r["CCTNS Best Grade"] || "-"}</td>
-          <td style="padding: 6px 8px; text-align: center;">${r["New Laws Certified"]}</td>
-          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${r["New Laws Best Grade"] || "-"}</td>
+          <td style="padding: 6px 8px; text-align: center;">${r["CCTNS Certified"] || "No"}</td>
+          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${getNormalizedStatus(r["CCTNS Best Grade"], r["CCTNS Certified"])}</td>
+          <td style="padding: 6px 8px; text-align: center;">${r["New Laws Certified"] || "No"}</td>
+          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${getNormalizedStatus(r["New Laws Best Grade"], r["New Laws Certified"])}</td>
         </tr>
       `).join("");
 
       window.print();
 
       setTimeout(() => {
-        renderTag = renderTable();
+        renderTable();
       }, 1000);
     }
 
@@ -1144,8 +1138,11 @@ else if (val === "") {
           adminCreds = { username, password };
           closeAdminModal();
           document.getElementById("adminPanelBar").classList.remove("hidden");
-          document.getElementById("adminToggleBtn").textContent = "⚙️ Admin Controls";
-          document.getElementById("adminToggleBtn").classList.replace("bg-cyan-600", "bg-amber-600");
+          const toggleBtn = document.getElementById("adminToggleBtn");
+          if (toggleBtn) {
+            toggleBtn.textContent = "⚙️ Admin Controls";
+            toggleBtn.classList.replace("bg-cyan-600", "bg-amber-600");
+          }
           renderTable();
         } else {
           errEl.textContent = `❌ ${data.message || "गलत Username या Password!"}`;
@@ -1163,11 +1160,15 @@ else if (val === "") {
     function logoutAdmin() {
       adminCreds = null;
       document.getElementById("adminPanelBar").classList.add("hidden");
-      document.getElementById("adminToggleBtn").textContent = "🔐 Admin Panel";
-      document.getElementById("adminToggleBtn").classList.replace("bg-amber-600", "bg-cyan-600");
+      const toggleBtn = document.getElementById("adminToggleBtn");
+      if (toggleBtn) {
+        toggleBtn.textContent = "🔐 Admin Panel";
+        toggleBtn.classList.replace("bg-amber-600", "bg-cyan-600");
+      }
       renderTable();
     }
   </script>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1177,6 +1178,7 @@ else if (val === "") {
       });
     }
   </script>
+
   <script>
     let deferredPrompt;
     const installBtn = document.getElementById('pwaInstallBtn');
@@ -1207,19 +1209,20 @@ else if (val === "") {
         installBtn.style.display = 'none';
       }
     });
-function triggerToolDownloadFeedback(btn) {
-  const label = document.getElementById("rahulToolBtnText");
-  if (!label || btn.classList.contains("downloading")) return;
 
-  const originalText = label.textContent;
-  btn.classList.add("downloading");
-  label.textContent = "Downloading ZIP...";
+    function triggerToolDownloadFeedback(btn) {
+      const label = document.getElementById("rahulToolBtnText");
+      if (!label || btn.classList.contains("downloading")) return;
 
-  setTimeout(() => {
-    btn.classList.remove("downloading");
-    label.textContent = originalText;
-  }, 3000);
-}
+      const originalText = label.textContent;
+      btn.classList.add("downloading");
+      label.textContent = "Downloading ZIP...";
+
+      setTimeout(() => {
+        btn.classList.remove("downloading");
+        label.textContent = originalText;
+      }, 3000);
+    }
   </script>
 </body>
 </html>
