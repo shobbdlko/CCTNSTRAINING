@@ -11,1223 +11,171 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CCTNS Training" />
-  <title>CCTNS Training Analytics Dashboard | Commissionerate Lucknow</title>
-
+  <meta name="apple-mobile-web-app-title" content="IT Solution" />
+  <title>IT SOLUTION</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+    body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+/* Isolated Fixed Background Container */
+#ai-robotics-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 20%, #0f172a 0%, #0b1120 100%);
+  overflow: hidden;
+  pointer-events: none;
+}
 
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
-    .brand-font { font-family: 'Orbitron', sans-serif; }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(10px);
-    }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  animation: gridMove 20s linear infinite;
+}
 
-    /* ================= PWA SPLASH SCREEN ================= */
-    #appSplash {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #111c33 0%, #0b1120 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
+@keyframes gridMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(45px); }
+}
 
-    #appSplash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: pulseOrb 8s ease-in-out infinite alternate;
+}
 
-    .splash-logo-wrap {
-      width: 104px;
-      height: 104px;
-      border-radius: 24px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      animation: iconPulse 1.4s ease-in-out infinite;
-    }
+.orb-1 {
+  width: 350px;
+  height: 350px;
+  background: #0284c7;
+  top: -80px;
+  left: -80px;
+}
 
-    .splash-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 14px;
-    }
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: #6366f1;
+  bottom: -100px;
+  right: -80px;
+  animation-delay: 4s;
+}
 
-    .splash-title {
-      font-family: 'Orbitron', sans-serif;
-      color: #f8fafc;
-      font-size: 18px;
-      font-weight: 700;
-      margin: 20px 0 6px;
-      letter-spacing: 0.6px;
-      text-align: center;
-      animation: fadeUp 0.5s ease forwards;
-    }
+@keyframes pulseOrb {
+  0% { transform: scale(1); opacity: 0.25; }
+  100% { transform: scale(1.25); opacity: 0.45; }
+}
 
-    .splash-subtitle {
-      color: #38bdf8;
-      font-size: 12px;
-      font-weight: 500;
-      margin: 0 0 22px;
-      letter-spacing: 0.4px;
-      text-align: center;
-      animation: fadeUp 0.5s ease 0.15s forwards;
-    }
-
-    .splash-loader {
-      width: 170px;
-      height: 4px;
-      background: rgba(56, 189, 248, 0.15);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .splash-loader-bar {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-      border-radius: 99px;
-      animation: loadProgress 1.35s ease-in-out forwards;
-    }
-
-    /* ================= PWA INSTALL BUTTON & OVERLAY ================= */
-    .btn-install-animated {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: #0284c7;
-      color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      animation: pulseGlow 2s infinite;
-      transition: background 0.2s ease;
-    }
-
-    .btn-install-animated:hover {
-      background: #0369a1;
-    }
-
-    #installOverlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    #installOverlay.show {
-      display: flex;
-      opacity: 1;
-    }
-
-    .install-card {
-      background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 28px 36px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      transform: scale(0.8);
-      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-
-    .checkmark {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 12px;
-    }
-
-    .checkmark-circle {
-      stroke: #22c55e;
-      stroke-width: 3;
-      stroke-dasharray: 166;
-      stroke-dashoffset: 166;
-      animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
-    }
-
-    .checkmark-check {
-      stroke: #22c55e;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-dasharray: 48;
-      stroke-dashoffset: 48;
-      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
-    }
-
-    @keyframes iconPulse {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
-      50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-    }
-
-    @keyframes pulseGlow {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
-      70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-    }
-
-    @keyframes fadeUp {
-      0% { transform: translateY(6px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    @keyframes loadProgress {
-      0% { width: 0%; }
-      60% { width: 75%; }
-      100% { width: 100%; }
-    }
-
-    @keyframes popIn {
-      to { transform: scale(1); }
-    }
-
-    @keyframes stroke {
-      100% { stroke-dashoffset: 0; }
-    }
-
-    /* Right-to-Left Moving Ticker Animation */
-    @keyframes marqueeRtl {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
-    }
-    .marquee-track {
-      display: inline-block;
-      white-space: nowrap;
-      padding-left: 2rem;
-      animation: marqueeRtl 35s linear infinite;
-    }
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    @media print {
-      body * { visibility: hidden; }
-      #printableArea, #printableArea * { visibility: visible; }
-      #printableArea {
-        position: absolute; left: 0; top: 0; width: 100%;
-        background-color: #ffffff !important; color: #000000 !important; padding: 10px;
-      }
-      #printableArea th {
-        background-color: #f1f5f9 !important;
-        color: #000000 !important;
-        border: 1px solid #cbd5e1 !important;
-      }
-      .no-print { display: none !important; }
-    }
-    .install-app-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-      transition: all 0.2s ease;
-    }
-
-    .install-app-btn:hover {
-      background: linear-gradient(135deg, #1d4ed8, #1e40af);
-      transform: translateY(-1px);
-    }
-
-    @media print {
-      .install-app-btn {
-        display: none !important;
-      }
-    }
-
-    /* ================= INTERACTIVE THEME DOWNLOAD BUTTON ================= */
-    .rahul-tool-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.92));
-      color: #e0f2fe;
-      text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      border-radius: 8px;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .rahul-tool-btn::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(56, 189, 248, 0.35),
-        transparent
-      );
-      transition: left 0.55s ease;
-    }
-
-    .rahul-tool-btn:hover::before {
-      left: 140%;
-    }
-
-    .rahul-tool-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.75), rgba(15, 23, 42, 0.95));
-      border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
-    }
-
-    .rahul-tool-btn:active {
-      transform: scale(0.97);
-    }
-
-    .rahul-tool-btn .dl-icon {
-      color: #38bdf8;
-      transition: transform 0.25s ease;
-    }
-
-    .rahul-tool-btn:hover .dl-icon {
-      transform: translateY(2px);
-      color: #ffffff;
-    }
-
-    .rahul-tool-btn .version-pill {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.18);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .rahul-tool-btn.downloading {
-      border-color: #22c55e;
-      box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
-    }
-  </style>
+#neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
+  <!-- AI & Robotics Animated Background -->
+<div id="ai-robotics-bg">
+  <div class="cyber-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <canvas id="neural-canvas"></canvas>
+</div>
+<script>
+function () {
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height, nodes = [];
 
-  <!-- 1. PWA SPLASH SCREEN -->
-  <div id="appSplash">
-    <div class="splash-logo-wrap">
-      <img src="icon-1.png" alt="iGOT Dashboard Logo">
-    </div>
-    <h2 class="splash-title">CCTNS Training Analytics</h2>
-    <p class="splash-subtitle">Commissionerate Lucknow</p>
-    <div class="splash-loader">
-      <div class="splash-loader-bar"></div>
-    </div>
-  </div>
+  // Mobile par kam nodes taaki battery aur performance smooth rahe
+  const getNodeCount = () => (window.innerWidth < 768 ? 35 : 70);
+  const connectionDistance = 130;
 
-  <!-- 2. PWA INSTALL SUCCESS OVERLAY (Dark Theme) -->
-  <div id="installOverlay">
-    <div class="install-card">
-      <svg class="checkmark" viewBox="0 0 52 52">
-        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
-        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-      </svg>
-      <h3 style="margin: 0 0 6px; color: #f8fafc; font-family: 'Orbitron', sans-serif; font-size: 16px;">App Installed!</h3>
-      <p style="margin: 0; color: #94a3b8; font-size: 13px;">
-        CCTNS Analytics Dashboard ab aapki Home Screen par taiyar hai.
-      </p>
-    </div>
-  </div>
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
 
-  <script>
-    (function () {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      const splash = document.getElementById('appSplash');
+  class Node {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = (Math.random() - 0.5) * 0.6;
+      this.radius = Math.random() * 2 + 1.2;
+      this.isAccent = Math.random() > 0.8; // Kuch nodes cyan highlight honge
+    }
 
-      if (!isStandalone) {
-        if (splash) splash.remove();
-        return;
-      }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
 
-      setTimeout(() => {
-        if (splash) {
-          splash.classList.add('hide');
-          setTimeout(() => splash.remove(), 450);
+      if (this.x < 0 || this.x > width) this.vx *= -1;
+      if (this.y < 0 || this.y > height) this.vy *= -1;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = this.isAccent ? '#38bdf8' : 'rgba(148, 163, 184, 0.7)';
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    resize();
+    nodes = [];
+    const count = getNodeCount();
+    for (let i = 0; i < count; i++) {
+      nodes.push(new Node());
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].update();
+      nodes[i].draw();
+
+      // Neural network connections draw karein
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < connectionDistance) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          const alpha = (1 - dist / connectionDistance) * 0.35;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
         }
-      }, 1500);
-    })();
-  </script>
-
-  <!-- Top Navbar -->
-  <header class="glass-card sticky top-0 z-40 border-b border-cyan-500/30 px-6 py-4 no-print">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-cyan-400 font-bold text-xl">
-          📊
-        </div>
-        <div>
-          <h1 class="brand-font text-lg md:text-xl font-bold text-cyan-400 tracking-wide">
-            CCTNS TRAINING ANALYTICS PORTAL
-          </h1>
-          <p class="text-xs text-slate-400">Lucknow Police Commissionerate • Live Cloud Sync</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <span id="syncStatusBadge" class="text-xs px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-          ⏳ Connecting to Cloud...
-        </span>
-        <button id="pwaInstallBtn" class="install-app-btn" style="display: none;" title="Install Dashboard App">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Install App</span>
-        </button>
-<button id="adminToggleBtn" onclick="openAdminModal()" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold shadow-lg shadow-cyan-500/20 transition">
-          🔐 Admin Panel
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Admin Control Drawer -->
-  <section id="adminPanelBar" class="hidden no-print bg-gradient-to-r from-indigo-950 via-slate-900 to-cyan-950 border-b border-cyan-400/40 px-6 py-5">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 text-[11px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded">Admin Cloud Mode</span>
-          <h2 class="text-base font-bold text-white">डेटा अपडेट पैनल</h2>
-        </div>
-        <p class="text-xs text-slate-300 mt-1">
-          <span class="text-cyan-300 font-semibold">नीचे टेबल में सीधे Posting Unit एडिट करके ✔️ दबाएँ</span>
-        </p>
-<p class="text-xs text-slate-300 mt-1">
- <a href="https://github.com/shobbdlko/CCTNSTRAINING/releases/download/v5.0/RAHUL.EXAM.TOOL.v5.0.zip"
-           id="rahulToolDownloadBtn"
-           onclick="triggerToolDownloadFeedback(this)"
-           class="rahul-tool-btn"
-           title="Download Rahul Exam Tool Extension (ZIP)">
-          <svg class="dl-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span id="rahulToolBtnText">RAHUL EXAM TOOL</span>
-          <span class="version-pill">v5.0</span>
-        </a>
- </p>
-      </div>
-      <button onclick="logoutAdmin()" class="px-3.5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 text-xs font-semibold transition">
-        🚪 Logout
-      </button>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
-
-    <!-- Filters -->
-    <div class="glass-card rounded-xl p-5 no-print">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-semibold text-cyan-300 uppercase tracking-wider">🔍 Data Filters (Normal User Analysis)</h3>
-        <button onclick="resetFilters()" class="text-xs text-cyan-400 hover:underline">Reset All Filters</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">SEARCH PNO / NAME</label>
-          <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ENTER PNO OR NAME..."
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">RANK</label>
-          <select id="rankFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL RANKS</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">CCTNS GRADE / STATUS</label>
-          <select id="cctnsGradeFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL GRADES</option>
-            <option value="AA">GRADE AA</option>
-            <option value="A">GRADE A</option>
-            <option value="B">GRADE B</option>
-            <option value="C">GRADE C</option>
-            <option value="PENDING">PENDING</option>
-            <option value="LOCKED">LOCKED</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">NCL GRADE / STATUS</label>
-          <select id="nlGradeFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL GRADES</option>
-            <option value="AA">GRADE AA</option>
-            <option value="A">GRADE A</option>
-            <option value="B">GRADE B</option>
-            <option value="C">GRADE C</option>
-            <option value="PENDING">PENDING</option>
-            <option value="LOCKED">LOCKED</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">ZONE WISE FILTER</label>
-          <select id="zoneFilter" onchange="onZoneChange()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL ZONES</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">UNIT WISE FILTER</label>
-          <select id="unitFilter" onchange="applyFilters()"
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400">
-            <option value="ALL">ALL UNITS</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- KPI Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
-      <div class="glass-card rounded-xl p-5 border-l-4 border-l-cyan-400">
-        <p class="text-xs text-slate-400 uppercase font-semibold">Total Personnel</p>
-        <div class="flex items-baseline justify-between mt-2">
-          <h4 id="kpiTotal" class="text-3xl font-bold text-white">0</h4>
-          <span id="kpiTotalPct" class="text-xs text-cyan-400 font-medium">100%</span>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-xl p-5 border-l-4 border-l-emerald-400">
-        <p class="text-xs text-slate-400 uppercase font-semibold">CCTNS WITH 'AA' GRADE</p>
-        <div class="flex items-baseline justify-between mt-2">
-          <h4 id="kpiCctnsAA" class="text-3xl font-bold text-emerald-400">0</h4>
-          <span id="kpiCctnsAAPct" class="text-xs text-emerald-300 font-medium">0%</span>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-xl p-5 border-l-4 border-l-rose-500">
-        <p class="text-xs text-slate-400 uppercase font-semibold">CCTNS WITHOUT 'AA' GRADE</p>
-        <div class="flex items-baseline justify-between mt-2">
-          <h4 id="kpiCctnsWithoutAA" class="text-3xl font-bold text-rose-400">0</h4>
-          <span id="kpiCctnsWithoutAAPct" class="text-xs text-rose-300 font-medium">0%</span>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-xl p-5 border-l-4 border-l-emerald-300">
-        <p class="text-xs text-slate-400 uppercase font-semibold">NCL WITH 'AA' GRADE</p>
-        <div class="flex items-baseline justify-between mt-2">
-          <h4 id="kpiNlAA" class="text-3xl font-bold text-emerald-300">0</h4>
-          <span id="kpiNlAAPct" class="text-xs text-emerald-300 font-medium">0%</span>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-xl p-5 border-l-4 border-l-rose-500">
-        <p class="text-xs text-slate-400 uppercase font-semibold">NCL WITHOUT 'AA' GRADE</p>
-        <div class="flex items-baseline justify-between mt-2">
-          <h4 id="kpiNlWithoutAA" class="text-3xl font-bold text-rose-400">0</h4>
-          <span id="kpiNlWithoutAAPct" class="text-xs text-rose-300 font-medium">0%</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Charts Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
-      <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-semibold text-slate-200 mb-4">🎯 CCTNS Best Grade Distribution (Inc. Pending & Locked)</h3>
-        <div class="h-72 flex items-center justify-center"><canvas id="cctnsGradeChart"></canvas></div>
-      </div>
-      <div class="glass-card rounded-xl p-5">
-        <h3 class="text-sm font-semibold text-slate-200 mb-4">🎯 New Laws Best Grade Distribution (Inc. Pending & Locked)</h3>
-        <div class="h-72 flex items-center justify-center"><canvas id="nlGradeChart"></canvas></div>
-      </div>
-    </div>
-
-    <!-- Data Table -->
-    <div id="printableArea" class="glass-card rounded-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <h3 class="text-sm font-semibold text-cyan-300">📋 Personnel Detailed Records</h3>
-          <button onclick="downloadFilteredPDF()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow transition flex items-center gap-1.5 no-print">
-            📄 Download PDF (A4)
-          </button>
-        </div>
-        <div class="flex items-center gap-3 text-xs text-slate-400">
-          <span id="tableCountInfo">Showing 0 records</span>
-          <div class="flex items-center gap-1 no-print">
-            <button onclick="changePage(-1)" id="prevPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Prev</button>
-            <span id="pageIndicator" class="px-2 text-slate-200 font-medium">1 / 1</span>
-            <button onclick="changePage(1)" id="nextPageBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40">Next</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-700 uppercase">
-              <th class="py-3 px-4">SR.NO.</th>
-              <th class="py-3 px-4">PNO</th>
-              <th class="py-3 px-4">Name</th>
-              <th class="py-3 px-4">Rank</th>
-              <th class="py-3 px-4">Assigned Target Zone</th>
-              <th class="py-3 px-4 cursor-pointer hover:text-cyan-400 transition select-none" onclick="toggleSortPostingUnit()">
-                Assigned Target Unit<span id="sortIndicator" class="text-cyan-400">↕️</span>
-              </th>
-              <th class="py-3 px-4 text-center">CCTNS Cert.</th>
-              <th class="py-3 px-4 text-center">CCTNS Grade</th>
-              <th class="py-3 px-4 text-center">New Laws Cert.</th>
-              <th class="py-3 px-4 text-center">New Laws Grade</th>
-            </tr>
-          </thead>
-          <tbody id="dataTableBody" class="divide-y divide-slate-800/80 text-slate-200"></tbody>
-        </table>
-      </div>
-    </div>
-  </main>
-
-  <!-- Admin Login Modal -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-cyan-500/40">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="brand-font text-base font-bold text-cyan-400">🔐 CLOUD ADMIN LOGIN</h3>
-        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <p class="text-xs text-slate-400 mb-4">डेटा अपडेट करने के लिए Admin क्रेडेंशियल्स दर्ज करें।</p>
-      <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Username</label>
-          <input type="text" id="adminUser" required placeholder="Username"
-            class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Password</label>
-          <input type="password" id="adminPass" required placeholder="••••••••"
-            class="w-full px-3.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-        <p id="loginError" class="hidden text-xs text-rose-400 font-medium"></p>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-lg bg-slate-800 text-xs text-slate-300 hover:bg-slate-700">Cancel</button>
-          <button type="submit" id="loginSubmitBtn" class="px-5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-xs font-semibold text-white">Verify & Login</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjnXQ2nh-QfdTNA5V20L2oDulgvn1XSIHlFd_kumJOozVnDHXCeTCYUfUNZ2k19fgyAg/exec";
-    const AUTO_REFRESH_INTERVAL_MS = 120000; // हर 2 मिनट (120,000 ms) में ऑटो-चेक
-
-    let masterData = [];
-    let filteredData = [];
-    let currentPage = 1;
-    const rowsPerPage = 15;
-    let adminCreds = null;
-    let isUnitAscending = true;
-
-    let cctnsGradeChartInst = null;
-    let nlGradeChartInst = null;
-
-    let lastKnownUpdatedRaw = "";
-    let isFetchingCloud = false;
-    let autoRefreshTimer = null;
-
-    window.addEventListener("DOMContentLoaded", () => {
-      fetchLiveCloudData(false);
-      startAutoRefresh();
-    });
-
-    function startAutoRefresh() {
-      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-      autoRefreshTimer = setInterval(() => {
-        if (!document.hidden && !adminCreds) {
-          fetchLiveCloudData(true);
-        }
-      }, AUTO_REFRESH_INTERVAL_MS);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && masterData.length > 0 && !adminCreds) {
-        fetchLiveCloudData(true);
-      }
-    });
-
-    function formatISTDisplayTime(rawTime) {
-      if (!rawTime) return "Now";
-      const dateObj = new Date(rawTime);
-      if (!isNaN(dateObj.getTime())) {
-        return dateObj.toLocaleString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
-        });
-      }
-      return rawTime;
-    }
-
-    async function fetchLiveCloudData(isAuto = false) {
-      if (isFetchingCloud) return;
-      isFetchingCloud = true;
-
-      const badge = document.getElementById("syncStatusBadge");
-
-      if (!isAuto || masterData.length === 0) {
-        badge.className = "text-xs px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30";
-        badge.textContent = "⏳ Syncing from Cloud...";
-      }
-
-      try {
-        const fetchUrl = isAuto ? `${SCRIPT_URL}?_t=${Date.now()}` : SCRIPT_URL;
-        const res = await fetch(fetchUrl, { redirect: "follow" });
-        const data = await res.json();
-
-        if (data.status === "success") {
-          const incomingUpdated = String(data.lastUpdated || "");
-          const formattedTime = formatISTDisplayTime(data.lastUpdated);
-
-          if (isAuto && masterData.length > 0 && incomingUpdated === lastKnownUpdatedRaw) {
-            badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-            badge.textContent = `● Last Updated: ${formattedTime}`;
-            return;
-          }
-
-          masterData = data.records || [];
-          lastKnownUpdatedRaw = incomingUpdated;
-
-          badge.className = "text-xs px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-          badge.textContent = `● Last Updated: ${formattedTime}`;
-
-          populateDropdowns();
-          applyFilters();
-        } else {
-          throw new Error(data.message || "Failed to load data");
-        }
-      } catch (err) {
-        if (!isAuto || masterData.length === 0) {
-          badge.className = "text-xs px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30";
-          badge.textContent = `⚠️ ${err.message}`;
-        } else {
-          console.warn("Background auto-refresh skipped due to network issue:", err);
-        }
-      } finally {
-        isFetchingCloud = false;
       }
     }
-
-    function populateDropdowns() {
-      const ranks = [...new Set(masterData.map(r => r["Rank"]).filter(Boolean))].sort();
-      const zones = [...new Set(masterData.map(r => r["Posting District"]).filter(Boolean))].sort();
-
-      document.getElementById("rankFilter").innerHTML =
-        `<option value="ALL">ALL RANKS</option>` + ranks.map(r => `<option value="${r}">${r}</option>`).join("");
-
-      document.getElementById("zoneFilter").innerHTML =
-        `<option value="ALL">ALL ZONES</option>` + zones.map(z => `<option value="${z}">${z}</option>`).join("");
-
-      updateUnitDropdown();
-    }
-
-    function updateUnitDropdown() {
-      const selectedZone = document.getElementById("zoneFilter").value;
-      const unitSelect = document.getElementById("unitFilter");
-      const currentSelectedUnit = unitSelect.value;
-
-      const sourceData = selectedZone === "ALL"
-        ? masterData
-        : masterData.filter(r => r["Posting District"] === selectedZone);
-
-      const units = [...new Set(sourceData.map(r => r["Posting Unit"]).filter(Boolean))].sort();
-
-      unitSelect.innerHTML =
-        `<option value="ALL">ALL UNITS</option>` + units.map(u => `<option value="${u}">${u}</option>`).join("");
-
-      if (units.includes(currentSelectedUnit)) {
-        unitSelect.value = currentSelectedUnit;
-      } else {
-        unitSelect.value = "ALL";
-      }
-    }
-
-    function onZoneChange() {
-      updateUnitDropdown();
-      applyFilters();
-    }
-
-    // Helper: Grade ya Certificate se normalized status nikalna (AA, A, B, C, PENDING, LOCKED)
-    function getNormalizedStatus(gradeVal, certVal) {
-      const certUpper = String(certVal || "").trim().toUpperCase();
-      let gradeUpper = String(gradeVal || "-").trim().toUpperCase();
-
-      if (certUpper === "LOCKED" || gradeUpper === "LOCKED") {
-        return "LOCKED";
-      }
-      if (gradeUpper === "" || gradeUpper === "N/A" || gradeUpper === "NULL" || gradeUpper === "NONE" || gradeUpper === "-") {
-        return "PENDING";
-      }
-      return gradeUpper;
-    }
-
-    function applyFilters() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const rank = document.getElementById("rankFilter").value;
-      const cctnsGrade = document.getElementById("cctnsGradeFilter").value;
-      const nlGrade = document.getElementById("nlGradeFilter").value;
-      const zone = document.getElementById("zoneFilter").value;
-      const unit = document.getElementById("unitFilter").value;
-
-      filteredData = masterData.filter(row => {
-        const matchSearch = !query ||
-          String(row["PNO"]).toLowerCase().includes(query) ||
-          String(row["Name"]).toLowerCase().includes(query);
-        const matchRank = rank === "ALL" || row["Rank"] === rank;
-
-        const rowCctnsStatus = getNormalizedStatus(row["CCTNS Best Grade"], row["CCTNS Certified"]);
-        const matchCctnsGrade = cctnsGrade === "ALL" || rowCctnsStatus === cctnsGrade;
-
-        const rowNlStatus = getNormalizedStatus(row["New Laws Best Grade"], row["New Laws Certified"]);
-        const matchNl = nlGrade === "ALL" || rowNlStatus === nlGrade;
-
-        const matchZone = zone === "ALL" || row["Posting District"] === zone;
-        const matchUnit = unit === "ALL" || row["Posting Unit"] === unit;
-        return matchSearch && matchRank && matchCctnsGrade && matchNl && matchZone && matchUnit;
-      });
-
-      currentPage = 1;
-      updateKPIs();
-      updateCharts();
-      renderTable();
-    }
-
-    function resetFilters() {
-      document.getElementById("searchInput").value = "";
-      document.getElementById("rankFilter").value = "ALL";
-      document.getElementById("cctnsGradeFilter").value = "ALL";
-      document.getElementById("nlGradeFilter").value = "ALL";
-      document.getElementById("zoneFilter").value = "ALL";
-      updateUnitDropdown();
-      document.getElementById("unitFilter").value = "ALL";
-      applyFilters();
-    }
-
-    function toggleSortPostingUnit() {
-      filteredData.sort((a, b) => {
-        let unitA = String(a["Posting Unit"] || "").trim().toLowerCase();
-        let unitB = String(b["Posting Unit"] || "").trim().toLowerCase();
-
-        if (unitA < unitB) return isUnitAscending ? -1 : 1;
-        if (unitA > unitB) return isUnitAscending ? 1 : -1;
-        return 0;
-      });
-
-      const indicator = document.getElementById("sortIndicator");
-      if (indicator) {
-        indicator.textContent = isUnitAscending ? "▲ (A-Z)" : "▼ (Z-A)";
-      }
-
-      isUnitAscending = !isUnitAscending;
-      currentPage = 1;
-      renderTable();
-    }
-
-    function updateKPIs() {
-      const total = filteredData.length;
-      const masterTotal = masterData.length || 1;
-
-      const cctnsAA = filteredData.filter(r => getNormalizedStatus(r["CCTNS Best Grade"], r["CCTNS Certified"]) === "AA").length;
-      const nlAA = filteredData.filter(r => getNormalizedStatus(r["New Laws Best Grade"], r["New Laws Certified"]) === "AA").length;
-
-      const cctnsWithoutAA = total - cctnsAA;
-      const nclWithoutAA = total - nlAA;
-
-      document.getElementById("kpiTotal").textContent = total.toLocaleString();
-      document.getElementById("kpiTotalPct").textContent = `${((total / masterTotal) * 100).toFixed(1)}% of total`;
-
-      document.getElementById("kpiCctnsWithoutAA").textContent = cctnsWithoutAA.toLocaleString();
-      document.getElementById("kpiCctnsWithoutAAPct").textContent = total ? `${((cctnsWithoutAA / total) * 100).toFixed(1)}%` : "0%";
-
-      document.getElementById("kpiNlWithoutAA").textContent = nclWithoutAA.toLocaleString();
-      document.getElementById("kpiNlWithoutAAPct").textContent = total ? `${((nclWithoutAA / total) * 100).toFixed(1)}%` : "0%";
-
-      document.getElementById("kpiCctnsAA").textContent = cctnsAA.toLocaleString();
-      document.getElementById("kpiCctnsAAPct").textContent = total ? `${((cctnsAA / total) * 100).toFixed(1)}%` : "0%";
-
-      document.getElementById("kpiNlAA").textContent = nlAA.toLocaleString();
-      document.getElementById("kpiNlAAPct").textContent = total ? `${((nlAA / total) * 100).toFixed(1)}%` : "0%";
-    }
-
-    function updateCharts() {
-      const grades = ["AA", "A", "B", "C", "PENDING", "LOCKED"];
-      const gradeLabels = ["Grade AA", "Grade A", "Grade B", "Grade C", "Pending (-)", "Locked"];
-      const gradeColors = ["#10b981", "#3b82f6", "#eab308", "#f97316", "#ef4444", "#a855f7"];
-
-      function getGradeCount(gradeField, certField, targetGrade) {
-        return filteredData.filter(r => getNormalizedStatus(r[gradeField], r[certField]) === targetGrade).length;
-      }
-
-      const cctnsGradeCounts = grades.map(g => getGradeCount("CCTNS Best Grade", "CCTNS Certified", g));
-
-      if (cctnsGradeChartInst) cctnsGradeChartInst.destroy();
-      cctnsGradeChartInst = new Chart(document.getElementById("cctnsGradeChart"), {
-        type: "doughnut",
-        data: {
-          labels: gradeLabels,
-          datasets: [{ data: cctnsGradeCounts, backgroundColor: gradeColors, borderColor: "#0f172a", borderWidth: 2 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } } }
-        }
-      });
-
-      const nlGradeCounts = grades.map(g => getGradeCount("New Laws Best Grade", "New Laws Certified", g));
-
-      if (nlGradeChartInst) nlGradeChartInst.destroy();
-      nlGradeChartInst = new Chart(document.getElementById("nlGradeChart"), {
-        type: "doughnut",
-        data: {
-          labels: gradeLabels,
-          datasets: [{ data: nlGradeCounts, backgroundColor: gradeColors, borderColor: "#0f172a", borderWidth: 2 }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } } }
-        }
-      });
-    }
-
-    function getCertBadge(rawCertVal) {
-      const val = String(rawCertVal || "No").trim();
-      const upper = val.toUpperCase();
-
-      if (upper === "YES") {
-        return `<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold">Yes</span>`;
-      }
-      if (upper === "LOCKED") {
-        return `<span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 font-semibold">🔒</span>`;
-      }
-      return `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">${val}</span>`;
-    }
-
-    function getGradeBadge(gradeVal, certVal) {
-      const g = getNormalizedStatus(gradeVal, certVal);
-      let styleClass = "text-red-300 bg-red-500/15 border-red-500/30";
-
-      if (g === "AA") {
-        styleClass = "text-emerald-300 bg-emerald-500/15 border-emerald-500/30";
-      } else if (g === "A") {
-        styleClass = "text-blue-300 bg-blue-500/15 border-blue-500/30";
-      } else if (g === "B") {
-        styleClass = "text-yellow-300 bg-yellow-500/15 border-yellow-500/30";
-      } else if (g === "C") {
-        styleClass = "text-orange-300 bg-orange-500/15 border-orange-500/30";
-      } else if (g === "LOCKED") {
-        styleClass = "text-purple-300 bg-purple-500/15 border-purple-500/40";
-      }
-      return `<span class="px-2 py-0.5 rounded border font-bold ${styleClass}">${g}</span>`;
-    }
-
-    function renderTable() {
-      const tbody = document.getElementById("dataTableBody");
-      const totalPages = Math.max(1, Math.ceil(filteredData.length / rowsPerPage));
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const start = (currentPage - 1) * rowsPerPage;
-      const pageRows = filteredData.slice(start, start + rowsPerPage);
-
-      document.getElementById("tableCountInfo").textContent = `Showing ${filteredData.length ? start + 1 : 0}–${Math.min(start + rowsPerPage, filteredData.length)} of ${filteredData.length.toLocaleString()} records`;
-      document.getElementById("pageIndicator").textContent = `${currentPage} / ${totalPages}`;
-      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
-      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
-
-      if (pageRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">कोई डेटा उपलब्ध नहीं है। Admin Panel से Excel फ़ाइल अपलोड करें या फ़िल्टर बदलें।</td></tr>`;
-        return;
-      }
-
-      const isEditingAllowed = adminCreds !== null;
-
-      tbody.innerHTML = pageRows.map((r, index) => {
-        const srNo = start + index + 1;
-
-        const cctnsCertBadge = getCertBadge(r["CCTNS Certified"]);
-        const cctnsGradeBadge = getGradeBadge(r["CCTNS Best Grade"], r["CCTNS Certified"]);
-
-        const nlCertBadge = getCertBadge(r["New Laws Certified"]);
-        const nlGradeBadge = getGradeBadge(r["New Laws Best Grade"], r["New Laws Certified"]);
-
-        let postingUnitCell = `<span class="text-slate-300">${r["Posting Unit"] || "N/A"}</span>`;
-        if (isEditingAllowed) {
-          postingUnitCell = `
-            <div class="flex items-center gap-1.5">
-              <input type="text" id="unit-input-${r["PNO"]}" value="${r["Posting Unit"] || ""}" 
-                class="w-32 px-2 py-1 bg-slate-900 border border-cyan-500/50 rounded text-white text-xs focus:outline-none focus:border-cyan-400" />
-              <button onclick="saveSingleUnit('${r["PNO"]}')" title="Google Sheet में सेव करें" 
-                class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs transition shadow font-bold">
-                ✔️
-              </button>
-            </div>
-          `;
-        }
-
-        return `
-          <tr class="hover:bg-slate-800/50 transition">
-            <td class="py-2.5 px-4 font-mono text-cyan-400 font-bold">${srNo}</td>
-            <td class="py-2.5 px-4 font-mono text-cyan-300">${r["PNO"]}</td>
-            <td class="py-2.5 px-4 font-medium text-white">${r["Name"]}</td>
-            <td class="py-2.5 px-4 text-slate-300">${r["Rank"]}</td>
-            <td class="py-2.5 px-4 text-slate-400">${r["Posting District"]}</td>
-            <td class="py-2.5 px-4">${postingUnitCell}</td>
-            <td class="py-2.5 px-4 text-center">${cctnsCertBadge}</td>
-            <td class="py-2.5 px-4 text-center">${cctnsGradeBadge}</td>
-            <td class="py-2.5 px-4 text-center">${nlCertBadge}</td>
-            <td class="py-2.5 px-4 text-center">${nlGradeBadge}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    async function saveSingleUnit(pno) {
-      const inputEl = document.getElementById(`unit-input-${pno}`);
-      if (!inputEl || !adminCreds) return;
-
-      const newUnitValue = inputEl.value.trim();
-      inputEl.disabled = true;
-
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({
-            action: "updateSingleUnit",
-            username: adminCreds.username,
-            password: adminCreds.password,
-            pno: String(pno),
-            newUnit: newUnitValue
-          })
-        });
-
-        const result = await res.json();
-        if (result.status === "success") {
-          alert(`✅ PNO ${pno} की Posting Unit सफलतापूर्वक क्लाउड पर अपडेट हो गई!`);
-
-          const found = masterData.find(item => String(item["PNO"]) === String(pno));
-          if (found) {
-            found["Posting Unit"] = newUnitValue;
-          }
-          populateDropdowns();
-          applyFilters();
-        } else {
-          alert(`❌ त्रुटि: ${result.message}`);
-          inputEl.disabled = false;
-        }
-      } catch (err) {
-        console.error(err);
-        alert("❌ सर्वर से संपर्क नहीं हो सका।");
-        inputEl.disabled = false;
-      }
-    }
-
-    function downloadFilteredPDF() {
-      if (!filteredData.length) {
-        alert("PDF में डाउनलोड करने के लिए कोई डेटा उपलब्ध नहीं है।");
-        return;
-      }
-
-      const tbody = document.getElementById("dataTableBody");
-      tbody.innerHTML = filteredData.map((r, index) => `
-        <tr style="border-bottom: 1px solid #cbd5e1; color: #000000 !important; background-color: #ffffff !important;">
-          <td style="padding: 6px 8px; font-weight: bold;">${index + 1}</td>
-          <td style="padding: 6px 8px; font-family: monospace;">${r["PNO"]}</td>
-          <td style="padding: 6px 8px; font-weight: 500;">${r["Name"]}</td>
-          <td style="padding: 6px 8px;">${r["Rank"]}</td>
-          <td style="padding: 6px 8px;">${r["Posting District"]}</td>
-          <td style="padding: 6px 8px;">${r["Posting Unit"] || "N/A"}</td>
-          <td style="padding: 6px 8px; text-align: center;">${r["CCTNS Certified"] || "No"}</td>
-          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${getNormalizedStatus(r["CCTNS Best Grade"], r["CCTNS Certified"])}</td>
-          <td style="padding: 6px 8px; text-align: center;">${r["New Laws Certified"] || "No"}</td>
-          <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${getNormalizedStatus(r["New Laws Best Grade"], r["New Laws Certified"])}</td>
-        </tr>
-      `).join("");
-
-      window.print();
-
-      setTimeout(() => {
-        renderTable();
-      }, 1000);
-    }
-
-    function changePage(delta) {
-      currentPage += delta;
-      renderTable();
-    }
-
-    function openAdminModal() {
-      if (adminCreds) {
-        document.getElementById("adminPanelBar").classList.toggle("hidden");
-        return;
-      }
-      document.getElementById("loginError").classList.add("hidden");
-      document.getElementById("adminModal").classList.remove("hidden");
-    }
-
-    function closeAdminModal() {
-      document.getElementById("adminModal").classList.add("hidden");
-    }
-
-    async function verifyAdminLogin(e) {
-      e.preventDefault();
-      const username = document.getElementById("adminUser").value.trim();
-      const password = document.getElementById("adminPass").value.trim();
-      const btn = document.getElementById("loginSubmitBtn");
-      const errEl = document.getElementById("loginError");
-
-      btn.disabled = true;
-      btn.textContent = "Verifying...";
-      errEl.classList.add("hidden");
-
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          body: JSON.stringify({ action: "login", username, password })
-        });
-        const data = await res.json();
-
-        if (data.status === "success") {
-          adminCreds = { username, password };
-          closeAdminModal();
-          document.getElementById("adminPanelBar").classList.remove("hidden");
-          const toggleBtn = document.getElementById("adminToggleBtn");
-          if (toggleBtn) {
-            toggleBtn.textContent = "⚙️ Admin Controls";
-            toggleBtn.classList.replace("bg-cyan-600", "bg-amber-600");
-          }
-          renderTable();
-        } else {
-          errEl.textContent = `❌ ${data.message || "गलत Username या Password!"}`;
-          errEl.classList.remove("hidden");
-        }
-      } catch (err) {
-        errEl.textContent = "❌ सर्वर से संपर्क नहीं हो सका। SCRIPT_URL जाँचें।";
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Verify & Login";
-      }
-    }
-
-    function logoutAdmin() {
-      adminCreds = null;
-      document.getElementById("adminPanelBar").classList.add("hidden");
-      const toggleBtn = document.getElementById("adminToggleBtn");
-      if (toggleBtn) {
-        toggleBtn.textContent = "🔐 Admin Panel";
-        toggleBtn.classList.replace("bg-amber-600", "bg-cyan-600");
-      }
-      renderTable();
-    }
-  </script>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(() => console.log('Service Worker Registered'))
-          .catch((err) => console.log('SW Error:', err));
-      });
-    }
-  </script>
-
-  <script>
-    let deferredPrompt;
-    const installBtn = document.getElementById('pwaInstallBtn');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (installBtn) {
-        installBtn.style.display = 'inline-flex';
-      }
-    });
-
-    if (installBtn) {
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        console.log(`User install choice: ${outcome}`);
-        deferredPrompt = null;
-        installBtn.style.display = 'none';
-      });
-    }
-
-    window.addEventListener('appinstalled', () => {
-      console.log('iGOT Dashboard PWA successfully installed!');
-      deferredPrompt = null;
-      if (installBtn) {
-        installBtn.style.display = 'none';
-      }
-    });
-
-    function triggerToolDownloadFeedback(btn) {
-      const label = document.getElementById("rahulToolBtnText");
-      if (!label || btn.classList.contains("downloading")) return;
-
-      const originalText = label.textContent;
-      btn.classList.add("downloading");
-      label.textContent = "Downloading ZIP...";
-
-      setTimeout(() => {
-        btn.classList.remove("downloading");
-        label.textContent = originalText;
-      }, 3000);
-    }
-  </script>
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  animate();
+})();
+</script>      
 </body>
 </html>
